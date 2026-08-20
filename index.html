@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Among Chemists — ТЭД</title>
+<style>
+:root{
+  --bg:#07131a; --panel:#0d2028; --panel2:#112b34; --line:#1f4b55;
+  --cyan:#46e0d0; --orange:#ff9f43; --red:#ff5c6c; --green:#6ee7a8;
+  --text:#eaf7f5; --muted:#9eb7b8; --shadow:0 18px 50px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box} body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;background:
+radial-gradient(circle at 15% 10%,#123b43 0,transparent 32%),
+radial-gradient(circle at 85% 90%,#202b1b 0,transparent 28%),var(--bg);color:var(--text);min-height:100vh}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.12;background-image:
+linear-gradient(rgba(255,255,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px);background-size:36px 36px}
+.app{max-width:1100px;margin:auto;padding:28px 18px 50px}.top{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:18px}
+.brand{display:flex;align-items:center;gap:12px}.atom{width:52px;height:52px;border:2px solid var(--cyan);border-radius:50%;position:relative;box-shadow:0 0 22px #46e0d044}
+.atom:before,.atom:after{content:"";position:absolute;inset:9px 0;border:1px solid var(--cyan);border-radius:50%;transform:rotate(60deg)}
+.atom:after{transform:rotate(-60deg)} .brand h1{font-size:22px;margin:0}.brand small{color:var(--muted)}
+.teacher{font-size:13px;color:var(--cyan);border:1px solid var(--line);padding:9px 13px;border-radius:12px}
+.card{background:linear-gradient(145deg,#102832dd,#0a1b22ee);border:1px solid var(--line);border-radius:24px;padding:28px;box-shadow:var(--shadow);backdrop-filter:blur(10px)}
+h2{font-size:30px;margin:0 0 8px}.lead{color:var(--muted);line-height:1.55;margin:0 0 24px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.stat{background:#0a1a21;border:1px solid var(--line);padding:16px;border-radius:16px}.stat b{display:block;font-size:24px;color:var(--cyan)}.stat span{color:var(--muted);font-size:13px}
+button{border:0;border-radius:14px;padding:13px 18px;font-weight:700;cursor:pointer;color:#061217;background:var(--cyan);transition:.18s;font-size:15px}
+button:hover{transform:translateY(-1px);filter:brightness(1.06)} button.secondary{background:#17343c;color:var(--text);border:1px solid var(--line)} button.orange{background:var(--orange)} button.danger{background:var(--red);color:white}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.screen{display:none}.screen.active{display:block}
+.question-head{display:flex;justify-content:space-between;gap:15px;align-items:center;margin-bottom:18px}.badge{padding:8px 12px;border-radius:99px;background:#153a42;color:var(--cyan);font-size:13px;font-weight:700}.progress{height:7px;background:#173139;border-radius:99px;overflow:hidden;margin:10px 0 25px}.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--cyan),#8cf3d7);width:0;transition:.3s}
+.timer{display:flex;align-items:center;gap:8px;padding:8px 13px;border-radius:12px;background:#0a1a21;border:1px solid var(--line);font-weight:800;letter-spacing:.5px}.timer.warning{color:var(--orange);border-color:var(--orange)}.timer.danger{color:var(--red);border-color:var(--red);animation:pulse 1s infinite}@keyframes pulse{50%{opacity:.55}}
+.locked{border-color:var(--orange)!important;background:#241b0d!important}
+.locked-title{color:var(--orange);font-size:24px;font-weight:800;margin:0 0 10px} .q{font-size:25px;line-height:1.35;margin:0 0 18px}.answers{display:grid;gap:12px}.answer{background:#0b1e26;border:1px solid #28505a;border-radius:16px;padding:17px;text-align:left;color:var(--text);font-weight:500}.answer:hover{border-color:var(--cyan)}.answer.selected{border-color:var(--orange);box-shadow:0 0 0 2px #ff9f4333}.answer.correct{border-color:var(--green);background:#103526}.answer.wrong{border-color:var(--red);background:#381b23}.explain{display:none;margin-top:18px;padding:16px;border-left:4px solid var(--cyan);background:#0a1a20;border-radius:10px;line-height:1.55;color:#d8ecea}.explain.show{display:block}
+.footer-actions{display:flex;justify-content:space-between;gap:10px;margin-top:22px}.score{font-size:48px;color:var(--cyan);font-weight:800}.result-item{display:flex;gap:10px;align-items:flex-start;padding:13px 0;border-bottom:1px solid #1a3941}.dot{width:10px;height:10px;border-radius:50%;margin-top:6px;flex:none}.ok{background:var(--green)}.bad{background:var(--red)}
+.setup{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{background:#0a1a21;border:1px solid var(--line);border-radius:15px;padding:14px}.field label{display:block;color:var(--muted);font-size:12px;margin-bottom:7px}.field select,.field input{width:100%;background:#0d222a;color:var(--text);border:1px solid #28505a;border-radius:10px;padding:10px}
+.hidden{display:none!important}.teacher-note{margin-top:16px;color:var(--muted);font-size:13px}
+@media(max-width:700px){.grid,.setup{grid-template-columns:1fr}.top{align-items:flex-start}.q{font-size:21px}.card{padding:20px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="top">
+    <div class="brand"><div class="atom"></div><div><h1>AMONG CHEMISTS</h1><small>Лаборатория электролитической диссоциации</small></div></div>
+    <div class="teacher">🧪 9 класс · ТЭД</div>
+  </div>
+
+  <section id="teacher" class="screen active">
+    <div class="card">
+      <h2>Пульт учителя</h2>
+      <p class="lead">Индивидуальная диагностическая игра по теме «Сущность теории электролитической диссоциации». Ученик проходит миссию самостоятельно, а в конце получает разбор ошибок.</p>
+      <div class="setup">
+        <div class="field"><label>Режим</label><select><option>Индивидуальная миссия</option></select></div>
+        <div class="field"><label>Уровень</label><select id="level"><option>Постепенное усложнение</option></select></div>
+      </div>
+      <div class="grid" style="margin-top:16px">
+        <div class="stat"><b>10</b><span>химических миссий</span></div>
+        <div class="stat"><b>10 мин</b><span>время на выполнение</span></div>
+        <div class="stat"><b>20 баллов</b><span>максимальный результат</span></div>
+      </div>
+      <div class="actions"><button onclick="startGame()">▶ Начать миссию</button></div>
+      <p class="teacher-note">Важно: задания построены вокруг понятий «электролит», «неэлектролит», «ионы», «диссоциация», «электропроводность» и уравнений диссоциации.</p>
+    </div>
+  </section>
+
+  <section id="student" class="screen">
+    <div class="card">
+      <span class="badge">ИДЕНТИФИКАЦИЯ УЧАСТНИКА</span>
+      <h2 style="margin-top:14px">🧪 Представьтесь, химик</h2>
+      <p class="lead">Введите фамилию и имя. Эти данные будут привязаны к результату вашей единственной попытки.</p>
+      <div class="field" style="margin-top:18px">
+        <label for="studentName">Фамилия и имя</label>
+        <input id="studentName" type="text" maxlength="80" autocomplete="name"
+               placeholder="Например: Иванов Иван">
+      </div>
+      <div class="actions">
+        <button onclick="beginWithName()">▶ Перейти к миссии</button>
+      </div>
+      <p id="nameError" class="teacher-note" style="color:var(--red);display:none">Введите фамилию и имя.</p>
+    </div>
+  </section>
+
+  <section id="locked" class="screen">
+    <div class="card locked">
+      <span class="badge">ДОСТУП ЗАВЕРШЁН</span>
+      <h2 class="locked-title" style="margin-top:14px">🧪 Миссия уже пройдена</h2>
+      <p class="lead">С этого устройства игра уже была завершена. Повторное прохождение заблокировано.</p>
+      <div class="stat" style="margin-top:15px">
+        <b id="lockedScore">—</b>
+        <span id="lockedStudent">результат предыдущего прохождения</span>
+      </div>
+      <p class="teacher-note">Это ограничение сохраняется в браузере устройства даже после обновления страницы.</p>
+    </div>
+  </section>
+
+  <section id="game" class="screen">
+    <div class="card">
+      <div class="question-head"><span class="badge" id="mission">МИССИЯ 1</span><div style="display:flex;align-items:center;gap:10px"><span id="points">0 / 20</span><span class="timer" id="timer">⏱ 10:00</span></div></div>
+      <div class="progress"><i id="bar"></i></div>
+      <h2 class="q" id="question"></h2>
+      <div class="answers" id="answers"></div>
+      <div class="explain" id="explain"></div>
+      <div class="footer-actions">
+        <button class="secondary" onclick="restart()">↻ Начать заново</button>
+        <button id="check" onclick="checkAnswer()">Проверить</button>
+        <button id="next" class="orange hidden" onclick="nextQuestion()">Следующая миссия →</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="result" class="screen">
+    <div class="card">
+      <span class="badge">ЛАБОРАТОРНЫЙ ОТЧЁТ</span>
+      <h2 style="margin-top:12px">Миссия завершена</h2>
+      <div id="resultStudent" class="badge" style="display:inline-block;margin:4px 0 10px">Участник</div>
+      <div class="score" id="finalScore">0 / 20</div>
+      <p class="lead" id="comment"></p>
+      <div id="details"></div>
+      <div class="actions">
+        <button onclick="restart()">↻ Пройти ещё раз</button>
+        <button class="secondary" onclick="showTeacher()">⌂ На экран учителя</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+const questions=[
+{q:"Что происходит с электролитом при растворении в воде?",a:["Он превращается в атомы.","Он распадается на ионы под действием молекул воды.","Он исчезает из раствора.","Он превращается только в электроны."],c:1,e:"Сущность электролитической диссоциации — распад электролита на ионы при растворении или расплавлении."},
+{q:"Какие частицы обеспечивают электропроводность раствора NaCl?",a:["Молекулы NaCl.","Атомы натрия и хлора.","Ионы Na⁺ и Cl⁻.","Только электроны."],c:2,e:"В водном растворе NaCl находятся подвижные ионы Na⁺ и Cl⁻. Их направленное движение обеспечивает перенос заряда."},
+{q:"Как правильно записать диссоциацию HCl в воде?",a:["HCl → H⁺ + Cl⁻","HCl → H + Cl","HCl → H₂ + Cl₂","HCl → H⁻ + Cl⁺"],c:0,e:"HCl диссоциирует с образованием катионов H⁺ и анионов Cl⁻. В школьной записи: HCl → H⁺ + Cl⁻."},
+{q:"Какой из веществ является электролитом?",a:["O₂","NaOH","CO₂","C₂H₅OH"],c:1,e:"NaOH — растворимое основание, в растворе диссоциирует на Na⁺ и OH⁻ и проводит электрический ток."},
+{q:"Почему раствор сахара практически не проводит электрический ток?",a:["Сахар не растворяется в воде.","В растворе сахара нет свободно движущихся ионов.","Сахар разрушает воду.","В растворе появляются только электроны."],c:1,e:"Сахар растворяется, но его молекулы практически не распадаются на ионы. Поэтому носителей ионного тока нет."},
+{q:"Что называют катионом?",a:["Отрицательно заряженный ион.","Нейтральную молекулу.","Положительно заряженный ион.","Электрон."],c:2,e:"Катион — положительно заряженный ион. Анион — отрицательно заряженный ион."},
+{q:"Какая схема соответствует диссоциации Ba(OH)₂?",a:["Ba(OH)₂ → Ba²⁺ + 2OH⁻","Ba(OH)₂ → Ba⁺ + OH²⁻","Ba(OH)₂ → Ba + 2OH","Ba(OH)₂ → Ba²⁻ + 2OH⁺"],c:0,e:"Один ион Ba²⁺ и два иона OH⁻ сохраняют суммарный заряд раствора равным нулю."},
+{q:"Что произойдёт с электропроводностью электролита при увеличении количества подвижных ионов?",a:["Обычно увеличится.","Всегда исчезнет.","Не может измениться.","Станет равной нулю."],c:0,e:"При прочих равных условиях большее количество подвижных заряженных частиц способствует переносу электрического заряда."},
+{q:"Какое утверждение НЕ соответствует сущности ТЭД?",a:["Электролиты образуют ионы в растворе.","Ионы движутся в растворе.","Электролиты проводят ток в растворах и расплавах.","В растворе электролит существует исключительно в виде нейтральных молекул."],c:3,e:"Для электролита принципиально наличие ионов. Утверждение о существовании исключительно нейтральных молекул противоречит сущности ТЭД."},
+{q:"Ученик сказал: «NaCl в воде превращается в молекулы, а молекулы переносят заряд». Что в рассуждении неверно?",a:["NaCl вообще не растворяется.","Вода не является растворителем.","Основными носителями заряда являются ионы Na⁺ и Cl⁻, а не молекулы NaCl.","Заряд переносится только атомами."],c:2,e:"Это типичная ошибка. В растворе NaCl значительная часть вещества существует в виде гидратированных ионов Na⁺ и Cl⁻, движение которых обеспечивает электропроводность."}
+];
+const ATTEMPT_KEY='amongChemists_TED_attempt_2026';
+let idx=0,score=0,selected=null,results=[];
+let studentName='';
+let timeLeft=600, timerId=null;
+
+function startTimer(){
+  clearInterval(timerId);
+  timeLeft=600;
+  updateTimer();
+  timerId=setInterval(()=>{
+    timeLeft--;
+    updateTimer();
+    if(timeLeft<=0){
+      clearInterval(timerId);
+      finishByTime();
+    }
+  },1000);
+}
+function updateTimer(){
+  const m=Math.floor(timeLeft/60), s=timeLeft%60;
+  const el=document.getElementById('timer');
+  el.textContent=`⏱ ${m}:${String(s).padStart(2,'0')}`;
+  el.classList.toggle('warning',timeLeft<=180 && timeLeft>60);
+  el.classList.toggle('danger',timeLeft<=60);
+}
+function finishByTime(){
+  document.querySelectorAll('.answer').forEach(b=>b.disabled=true);
+  document.getElementById('check').classList.add('hidden');
+  document.getElementById('next').classList.add('hidden');
+  finish(true);
+}
+function show(id){document.querySelectorAll('.screen').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active')}
+function hasAttempt(){return localStorage.getItem(ATTEMPT_KEY)!==null}
+function showLocked(){
+  const saved=JSON.parse(localStorage.getItem(ATTEMPT_KEY)||'{}');
+  document.getElementById('lockedScore').textContent=(saved.score!==undefined?saved.score+' / 20':'Завершено');
+  document.getElementById('lockedStudent').textContent=saved.studentName
+    ? 'участник: '+saved.studentName
+    : 'результат предыдущего прохождения';
+  show('locked');
+}
+function startGame(){
+  if(hasAttempt()){showLocked();return}
+  document.getElementById('nameError').style.display='none';
+  document.getElementById('studentName').value='';
+  show('student');
+}
+function beginWithName(){
+  const input=document.getElementById('studentName');
+  const name=input.value.trim().replace(/\s+/g,' ');
+  if(name.length<3){
+    document.getElementById('nameError').style.display='block';
+    input.focus();
+    return;
+  }
+  studentName=name;
+  idx=0;score=0;results=[];show('game');render();startTimer();
+}
+function render(){
+ selected=null; const x=questions[idx];
+ document.getElementById('mission').textContent=`МИССИЯ ${idx+1} / ${questions.length}`;
+ document.getElementById('points').textContent=`${score} / 20`;
+ document.getElementById('bar').style.width=((idx)/questions.length*100)+'%';
+ document.getElementById('question').textContent=x.q;
+ document.getElementById('explain').className='explain';
+ document.getElementById('explain').textContent='';
+ document.getElementById('check').classList.remove('hidden');
+ document.getElementById('next').classList.add('hidden');
+ const box=document.getElementById('answers');box.innerHTML='';
+ x.a.forEach((t,i)=>{const b=document.createElement('button');b.className='answer';b.textContent=t;b.onclick=()=>select(i,b);box.appendChild(b)});
+}
+function select(i,b){if(document.getElementById('check').classList.contains('hidden'))return;selected=i;document.querySelectorAll('.answer').forEach(x=>x.classList.remove('selected'));b.classList.add('selected')}
+function checkAnswer(){
+ if(selected===null){alert('Сначала выберите ответ.');return}
+ const x=questions[idx], ok=selected===x.c;if(ok)score+=2;
+ results.push({q:x.q,ok,answer:x.a[selected],correct:x.a[x.c]});
+ document.querySelectorAll('.answer').forEach((b,i)=>{if(i===x.c)b.classList.add('correct');if(i===selected&&i!==x.c)b.classList.add('wrong')});
+ const ex=document.getElementById('explain');ex.textContent=(ok?'✓ Верно. ':'✕ Разбор: ')+x.e;ex.classList.add('show');
+ document.getElementById('check').classList.add('hidden');document.getElementById('next').classList.remove('hidden');
+ document.getElementById('points').textContent=`${score} / 20`;
+}
+function nextQuestion(){if(idx<questions.length-1){idx++;render()}else finish()}
+function finish(byTime=false){
+ clearInterval(timerId);
+ if(!hasAttempt()){
+   localStorage.setItem(ATTEMPT_KEY, JSON.stringify({
+     score: score,
+     studentName: studentName,
+     completedAt: new Date().toISOString()
+   }));
+ }
+ show('result');document.getElementById('bar').style.width='100%';
+ document.getElementById('finalScore').textContent=`${score} / 20`;
+ document.getElementById('resultStudent').textContent=studentName;
+ let c=score>=18?'Отлично: сущность ТЭД и роль ионов сформированы уверенно.':score>=14?'Хороший результат: основные идеи понятны, но отдельные связи стоит закрепить.':score>=10?'Базовое понимание есть, однако необходимо повторить диссоциацию и роль ионов.':'Тему стоит разобрать заново: особенно понятия «электролит», «ион» и «электропроводность».';
+ document.getElementById('comment').textContent=(byTime?'⏰ Время вышло. ':'')+c;
+ document.getElementById('details').innerHTML=results.map((r,i)=>`<div class="result-item"><span class="dot ${r.ok?'ok':'bad'}"></span><div><b>Миссия ${i+1}</b><br>${r.ok?'Ответ принят.':'Ваш ответ: '+r.answer+'<br>Правильно: '+r.correct}</div></div>`).join('');
+}
+function restart(){
+  if(hasAttempt()){showLocked();return}
+  startGame()
+}
+function showTeacher(){
+  if(hasAttempt()){showLocked();return}
+  show('teacher')
+}
+document.addEventListener('DOMContentLoaded',()=>{
+  if(hasAttempt()) showLocked();
+});
+</script>
+</body>
+</html>
